@@ -525,5 +525,22 @@ window.vaCopyMdBadge = function(btn) {
   }
 })();
 </script>
+<!-- VA-MOBILE-1TAP-BAR -->
+<style>
+.va-mbar{display:none}
+@media(max-width:768px){
+  body{padding-bottom:74px}
+  .va-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid #334155;padding:8px 10px;gap:8px;box-shadow:0 -4px 16px rgba(0,0,0,.45)}
+  .va-mbar button{flex:1;min-height:44px;border:0;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;padding:8px 6px}
+  .va-mbar .va-m-run{background:#38bdf8;color:#061322}
+  .va-mbar .va-m-free{background:#22c55e;color:#052e16;flex:1.25}
+  .va-mbar .va-m-shr{background:#1e293b;color:#e2e8f0;border:1px solid #475569;flex:0.7}
+}
+</style>
+<div class="va-mbar" role="region" aria-label="1-Tap Mobile Actions">
+  <button type="button" class="va-m-run" onclick="try{if(typeof runAudit==='function')runAudit(true);else if(typeof audit==='function')audit(true);else if(typeof run==='function')run(true);}catch(_){}window.__vaBeacon&&window.__vaBeacon('act');var el=document.querySelector('#out,#results,.results,table,pre');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});">&#9889; 1-Tap Audit</button>
+  <button type="button" class="va-m-free" onclick="var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
+  <button type="button" class="va-m-shr" onclick="try{if(typeof shareLink==='function')shareLink();else if(typeof vaCopyMdBadge==='function')vaCopyMdBadge(this);}catch(_){}window.__vaBeacon&&window.__vaBeacon('share_link');">&#128279; #r=</button>
+</div>
 </body>
 </html>
