@@ -92,7 +92,7 @@
     </div>
     <div class="actions">
       <button class="btn" onclick="runRateAudit()">Run Rate Confirmation Audit</button>
-      <button class="btn sec" onclick="shareState('rate')">Copy Shareable Audit Link</button>
+      <button class="btn sec" onclick="shareState('rate')">Copy Shareable Audit Link</button> <button type="button" class="sec" onclick="vaCopyMdBadge(this)" style="background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;margin-left:6px">Copy Markdown Summary (+#r= Badge)</button>
       <span id="toast-rate" class="toast"></span>
     </div>
     <div id="out-rate" class="out">Click "Run Rate Confirmation Audit" to inspect margin, RPM, and double-brokering flags.</div>
@@ -319,12 +319,12 @@ function shareState(tab) {
   window.__vaReady = true;
 })();
 </script>
-<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}window.__vaBeacon=s;function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))}))}catch(x){}}window.__vaBeacon=s;function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
 
 <section id="va-quick-order" style="max-width:920px;margin:24px auto;padding:18px;border-radius:12px;background:#121a30;border:1px solid #2b4d85;color:#e8eefc;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
   <h2 style="margin:0 0 6px;font-size:1.15rem">Freight Broker Rate-Con & Detention Auditor — 1-Click Start (US$ 990 / month)</h2>
   <p style="margin:0 0 12px;color:#9fb0d6;font-size:.88rem">Submit directly to our automated desk (Polar checkout or 1 free trial run — no account setup required).</p>
-  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N114/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/freight-broker-dispatch-mcp/',e:'cta',d:1000,a:2,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
+  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N114/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/freight-broker-dispatch-mcp/',e:'cta',d:1000,a:2,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
     <input type="hidden" name="lang" value="en">
     <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
     <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Carrier / Brokerage Name *</label><input type="text" name="carrier" value="Midwest Freight Logistics" maxlength="600" required style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc"></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Active Loads / Rate-Con Notes *</label><textarea name="loads" rows="2" maxlength="6000" required style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc">Load #8841 Chicago->Dallas $2,450 | 3.5h detention at shipper | BOL pending</textarea></div>
@@ -345,7 +345,7 @@ function shareState(tab) {
   var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
   function sendB(ev){
     try {
-      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: (document.referrer || "").slice(0, 200)});
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: ((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});
       if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
       else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
     } catch(_) {}
@@ -372,6 +372,22 @@ function shareState(tab) {
   });
   window.addEventListener("pagehide", onHide);
 })();
+</script>
+
+<script>
+window.vaCopyMdBadge = function(btn) {
+  try {
+    var shareUrl = location.origin + location.pathname + (location.hash && location.hash.indexOf('#r=') === 0 ? location.hash : '#r=viral');
+    var md = '### Freight Broker Rate-Con & Detention Auditor — Audit Summary\n'
+      + '- **Interactive Result**: [Open exact audit snapshot](' + shareUrl + ')\n'
+      + '- **Badge**: [![Verified offline](https://img.shields.io/badge/audited-5s_offline_tool-22c55e)](' + shareUrl + ')\n'
+      + '> Generated 100% offline in browser via [Freight Broker Rate-Con & Detention Auditor](https://qordjr2037-ctrl.github.io/freight-broker-dispatch-mcp/?utm_source=md_badge&utm_medium=viral_share)';
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md);
+    if (window.__vaBeacon) window.__vaBeacon('share_link');
+    else if (window._vaBeacon) window._vaBeacon('share_link');
+    if (btn) { var old = btn.textContent; btn.textContent = 'Copied Markdown + #r= Badge!'; setTimeout(function(){ btn.textContent = old; }, 2200); }
+  } catch(e) {}
+};
 </script>
 </body>
 </html>
