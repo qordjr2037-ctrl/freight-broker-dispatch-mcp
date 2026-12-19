@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Freight Broker Rate Confirmation Auditor, Detention Calculator &amp; GPS Spoofing Triage | LoadDesk</title>
   <meta name="description" content="Free offline freight broker toolkit: audit rate confirmations for double-brokering &amp; margin leaks, calculate detention/layover/TONU fees, and detect ELD GPS spoofing. Shareable audit links included." />
+  <link rel="canonical" href="https://qordjr2037-ctrl.github.io/freight-broker-dispatch-mcp/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LoadDesk Freight Broker Rate Con & Detention Toolkit","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <style>
     :root { --bg:#0b1020; --card:#121933; --border:#253159; --text:#e8eefc; --muted:#97a7cc; --accent:#3b82f6; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+    .top-cta { background:linear-gradient(135deg,#172554,#1e1b4b); border:1px solid #3b82f6; border-radius:10px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; font-size:0.9rem; }
+    .top-cta a { background:#22c55e; color:#052e16; text-decoration:none; padding:9px 16px; border-radius:8px; font-weight:700; white-space:nowrap; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
     header { max-width:980px; margin:0 auto; padding:28px 20px 12px; }
@@ -39,6 +43,10 @@
 </head>
 <body>
 <header>
+  <div class="top-cta">
+    <div><strong>LoadDesk 24/7 AI Dispatch</strong> &mdash; Automate carrier check-calls, ELD GPS spoofing alerts &amp; shipper ETAs on Alvys + Samsara.</div>
+    <a href="https://4eok.185.8.106.224.sslip.io/h/N114?utm_source=gh-loaddesk&amp;utm_medium=webtool&amp;utm_campaign=top_cta" target="_blank" rel="noopener" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Start 1-Click Trial &rarr;</a>
+  </div>
   <h1>Freight Broker &amp; Dispatch Operations Toolkit</h1>
   <p class="sub">100% browser-based (zero data leaves your device). Audit rate confirmations, calculate detention/layover/TONU fees, and triage ELD GPS spoofing — with one-click shareable links for shippers &amp; dispatchers.</p>
   <div class="tabs">
@@ -126,8 +134,9 @@
       <h2>Automate 24/7 AI Check-Calls, ELD Spoofing Protection &amp; Shipper Updates</h2>
       <p>LoadDesk connects directly to Alvys TMS &amp; Samsara ELD to eliminate manual check-calls, catch double-brokering before pickup, and send live shipper ETAs automatically. Also available as an official MCP server (<code>freight-broker-dispatch-mcp</code>).</p>
     </div>
-    <a href="https://4eok.185.8.106.224.sslip.io/h/N114?utm_source=gh-loaddesk&amp;utm_medium=webtool" target="_blank" rel="noopener">Start LoadDesk Trial &rarr;</a>
+    <a href="https://4eok.185.8.106.224.sslip.io/h/N114?utm_source=gh-loaddesk&amp;utm_medium=webtool&amp;utm_campaign=bottom_cta" target="_blank" rel="noopener" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Start LoadDesk Trial &rarr;</a>
   </section>
+  <p style="font-size:12px;color:#97a7cc;margin-top:16px;">Resources: <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/freight-broker-rate-confirmation-template/" style="color:#60a5fa;">Free Rate Confirmation &amp; Detention Notice Templates</a> &middot; <a href="https://github.com/qordjr2037-ctrl/freight-broker-dispatch-mcp" style="color:#60a5fa;">GitHub MCP Server</a> &middot; <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/" style="color:#60a5fa;">All Free Ops Tools</a></p>
 </main>
 
 <script>
@@ -186,6 +195,7 @@ function runRateAudit() {
   document.getElementById('out-rate').textContent =
     `Rate Confirmation Audit — ${load}\nVerdict: ${verdict}\nCarrier Total: $${comp.toFixed(2)} ($${rpm.toFixed(2)}/mi)${marginStr}\n\n` +
     (findings.length ? findings.join('\n') : 'No issues found. Ready to tender.');
+  if (window.__vaBeacon && window.__vaReady) window.__vaBeacon('run');
 }
 
 function runDetention() {
@@ -278,12 +288,13 @@ function shareState(tab) {
   const url = location.origin + location.pathname + hash;
   history.replaceState(null, '', hash);
   navigator.clipboard.writeText(url);
+  if (window.__vaBeacon) window.__vaBeacon('share_link');
   document.getElementById('toast-' + tab).textContent = 'Shareable link copied!';
   setTimeout(()=>document.getElementById('toast-' + tab).textContent='', 2500);
 }
 
 (function loadFromHash() {
-  if (!location.hash.startsWith('#r=')) { runRateAudit(); return; }
+  if (!location.hash.startsWith('#r=')) { runRateAudit(); window.__vaReady = true; return; }
   try {
     const p = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
     if (p.vals) Object.entries(p.vals).forEach(([k,v])=>{ const el=document.getElementById(k); if(el) el.value=v; });
@@ -292,8 +303,9 @@ function shareState(tab) {
       if (p.tab==='rate') runRateAudit(); else if (p.tab==='det') runDetention(); else runGpsTriage();
     }
   } catch { runRateAudit(); }
+  window.__vaReady = true;
 })();
 </script>
-<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}window.__vaBeacon=s;function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
 </body>
 </html>
