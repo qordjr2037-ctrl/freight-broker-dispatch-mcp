@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "freight-broker-dispatch-mcp",
+  "display_name": "Freight Broker & Dispatch Operations MCP (LoadDesk)",
+  "version": "1.0.0",
+  "description": "Audit freight rate confirmations (RPM, MC/DOT, accessorials, double-brokering flags), calculate detention/layover/TONU fees, and triage carrier check-call GPS spoofing offline.",
+  "author": {
+    "name": "LoadDesk",
+    "url": "https://github.com/qordjr2037-ctrl/freight-broker-dispatch-mcp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/freight-broker-dispatch-mcp"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/freight-broker-dispatch-mcp/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/freight-broker-dispatch-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/freight-broker-dispatch-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_rate_confirmation",
+      "description": "Audit a freight rate confirmation / load tender for MC/DOT format, linehaul + fuel math, RPM margin vs customer rate, missing accessorial clauses (detention/layover/TONU/lumper), and double-brokering red flags."
+    },
+    {
+      "name": "calculate_detention_layover",
+      "description": "Calculate carrier detention, layover, TONU, and lumper charges from arrival/departure timestamps, free-time hours, hourly rate, and cap, plus generate a shipper accessorial notice."
+    },
+    {
+      "name": "triage_check_call_spoofing",
+      "description": "Evaluate carrier check-call and ELD GPS telemetry (implied speed > 85 mph, stale ELD ping > 4h, phone/domain mismatch, appointment ETA slip) to flag GPS spoofing or double-brokering risk and draft a shipper update."
+    }
+  ]
+}

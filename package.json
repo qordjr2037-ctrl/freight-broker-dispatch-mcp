@@ -1,0 +1,48 @@
+{
+  "name": "freight-broker-dispatch-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server & CLI for freight brokers and 3PL dispatchers: audit rate confirmations, calculate detention/layover/TONU accessorials, and triage ELD/GPS check-call spoofing & double-brokering risk.",
+  "mcpName": "io.github.qordjr2037-ctrl/freight-broker-dispatch-mcp",
+  "main": "src/core.js",
+  "bin": {
+    "freight-broker-dispatch-mcp": "bin/freight-broker-dispatch-mcp.js"
+  },
+  "files": [
+    "bin/freight-broker-dispatch-mcp.js",
+    "src/core.js",
+    "manifest.json",
+    "glama.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "modelcontextprotocol",
+    "freight",
+    "freight-broker",
+    "logistics",
+    "dispatch",
+    "rate-confirmation",
+    "detention",
+    "layover",
+    "eld",
+    "tms",
+    "trucking",
+    "double-brokering",
+    "supply-chain"
+  ],
+  "homepage": "https://qordjr2037-ctrl.github.io/freight-broker-dispatch-mcp/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qordjr2037-ctrl/freight-broker-dispatch-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qordjr2037-ctrl/freight-broker-dispatch-mcp/issues"
+  },
+  "author": "LoadDesk",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
