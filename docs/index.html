@@ -401,7 +401,7 @@ window.vaCopyMdBadge = function(btn) {
   } catch(e) {}
 };
 </script>
-<script data-va-oneclick="v1">
+<script data-va-oneclick="v2">
 (function(){
   var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
   var DEFAULTS = {
@@ -484,6 +484,7 @@ window.vaCopyMdBadge = function(btn) {
         if (el.hasAttribute('required')) el.removeAttribute('required');
         var nm = (el.getAttribute('name') || '').trim();
         if (!nm) continue;
+        if (nm === 'website') { el.value = ''; continue; }
         if (el.type === 'checkbox' && nm === 'consent') {
           el.checked = true;
           continue;
@@ -495,7 +496,7 @@ window.vaCopyMdBadge = function(btn) {
               el.value = live;
             } else if (DEFAULTS[nm]) {
               el.value = DEFAULTS[nm];
-            } else if (nm !== 'email' && nm !== 'plan') {
+            } else if (nm !== 'email' && nm !== 'plan' && nm !== 'website') {
               el.value = live || 'Sample audit payload';
             }
           }
