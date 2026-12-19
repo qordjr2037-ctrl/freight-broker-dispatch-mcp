@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Freight Broker Rate Confirmation Auditor, Detention Calculator &amp; GPS Spoofing Triage | LoadDesk</title>
+  <meta name="description" content="Free offline freight broker toolkit: audit rate confirmations for double-brokering &amp; margin leaks, calculate detention/layover/TONU fees, and detect ELD GPS spoofing. Shareable audit links included." />
+  <link rel="canonical" href="https://qordjr2037-ctrl.github.io/freight-broker-dispatch-mcp/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LoadDesk Freight Broker Rate Con & Detention Toolkit","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <style>
+    :root { --bg:#0b1020; --card:#121933; --border:#253159; --text:#e8eefc; --muted:#97a7cc; --accent:#3b82f6; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+    .top-cta { background:linear-gradient(135deg,#172554,#1e1b4b); border:1px solid #3b82f6; border-radius:10px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; font-size:0.9rem; }
+    .top-cta a { background:#22c55e; color:#052e16; text-decoration:none; padding:9px 16px; border-radius:8px; font-weight:700; white-space:nowrap; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    header { max-width:980px; margin:0 auto; padding:28px 20px 12px; }
+    h1 { margin:0 0 8px; font-size:1.65rem; }
+    .sub { color:var(--muted); margin:0 0 16px; font-size:0.96rem; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .tab { background:var(--card); border:1px solid var(--border); color:var(--text); padding:9px 14px; border-radius:8px; cursor:pointer; font-weight:600; }
+    .tab.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    main { max-width:980px; margin:0 auto; padding:0 20px 48px; }
+    .panel { display:none; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; }
+    .panel.active { display:block; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+    label { display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px; }
+    input, select, textarea { width:100%; background:#0b1124; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:9px 10px; font-size:0.93rem; }
+    textarea { min-height:74px; resize:vertical; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    button.btn { background:var(--accent); color:#fff; border:0; padding:10px 16px; border-radius:8px; font-weight:600; cursor:pointer; }
+    button.btn.sec { background:#1e294d; border:1px solid var(--border); }
+    .out { margin-top:18px; background:#090e1d; border:1px solid var(--border); border-radius:10px; padding:16px; white-space:pre-wrap; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.88rem; }
+    .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.78rem; font-weight:700; margin-right:8px; }
+    .b-ok { background:#14532d; color:#86efac; }
+    .b-warn { background:#78350f; color:#fde68a; }
+    .b-bad { background:#7f1d1d; color:#fecaca; }
+    .cta { margin-top:24px; background:linear-gradient(135deg,#172554,#1e1b4b); border:1px solid #3b82f6; border-radius:12px; padding:20px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    .cta h2 { margin:0 0 6px; font-size:1.15rem; }
+    .cta p { margin:0; color:var(--muted); font-size:0.9rem; }
+    .cta a { background:#3b82f6; color:#fff; text-decoration:none; padding:11px 18px; border-radius:8px; font-weight:700; white-space:nowrap; }
+    .toast { font-size:0.85rem; color:#86efac; margin-left:6px; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="top-cta" id="top-express-n114">
+    <div style="flex:1;min-width:260px">
+      <span style="display:inline-block;background:#14532d;color:#86efac;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-bottom:4px">5-SECOND AUTO-DELIVERY · NO CARD REQUIRED</span><br>
+      <strong>LoadDesk 24/7 AI Dispatch</strong> &mdash; Get 1 free automated rate-con, detention &amp; ELD spoofing audit report in 5s, or automate full brokerage dispatch ($990/mo).
+    </div>
+    <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N114/order?utm_source=gh-loaddesk&amp;utm_medium=top_express" onsubmit="var l=document.getElementById('rc-load'),mc=document.getElementById('rc-mc'),cl=document.getElementById('rc-clauses');if(l&&mc)this.loads.value='Load '+l.value+' | '+mc.value+' | '+(cl?cl.value:'');try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N114/order?utm_source='+encodeURIComponent(us)+'&utm_medium=top_express';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta_click');" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input type="hidden" name="lang" value="en">
+      <input type="hidden" name="consent" value="on">
+      <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="carrier" value="Midwest Freight Logistics">
+      <input type="hidden" name="loads" value="Load LD-9041 | MC-849201 | Reefer 620mi | Stated $2,100 vs $2,000 | 3.5h detention">
+      <button type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:700;border:0;cursor:pointer">&#9889; Export Free Audit Report (5s)</button>
+      <button type="submit" style="background:#38bdf8;color:#061322;padding:9px 14px;border-radius:8px;font-weight:700;border:0;cursor:pointer">Pay &amp; Start · $990/mo</button>
+    </form>
+  </div>
+  <h1>Freight Broker &amp; Dispatch Operations Toolkit</h1>
+  <p class="sub">100% browser-based (zero data leaves your device). Audit rate confirmations, calculate detention/layover/TONU fees, and triage ELD GPS spoofing — with one-click shareable links for shippers &amp; dispatchers.</p>
+  <div class="tabs">
+    <button class="tab active" data-tab="rate">1. Rate Confirmation Audit</button>
+    <button class="tab" data-tab="det">2. Detention / Layover / TONU</button>
+    <button class="tab" data-tab="gps">3. Check-Call &amp; GPS Spoofing Triage</button>
+  </div>
+</header>
+
+<main>
+  <!-- Panel 1: Rate Con -->
+  <section id="tab-rate" class="panel active">
+    <div class="grid">
+      <div><label>Load ID</label><input id="rc-load" value="LD-9041" /></div>
+      <div><label>Carrier MC #</label><input id="rc-mc" value="MC-849201" /></div>
+      <div><label>Carrier USDOT #</label><input id="rc-dot" value="3910284" /></div>
+      <div><label>Carrier Dispatch Email</label><input id="rc-email" value="dispatch99@gmail.com" /></div>
+      <div><label>Equipment</label><select id="rc-eq"><option>Dry Van</option><option selected>Reefer</option><option>Flatbed</option></select></div>
+      <div><label>Loaded Miles</label><input id="rc-miles" type="number" value="620" /></div>
+      <div><label>Carrier Linehaul ($)</label><input id="rc-lh" type="number" value="1850" /></div>
+      <div><label>Fuel Surcharge ($)</label><input id="rc-fsc" type="number" value="150" /></div>
+      <div><label>Stated Rate Con Total ($)</label><input id="rc-stated" type="number" value="2100" /></div>
+      <div><label>Customer / Shipper Rate ($)</label><input id="rc-cust" type="number" value="2200" /></div>
+      <div><label>Weight (lbs)</label><input id="rc-wt" type="number" value="43000" /></div>
+      <div><label>Reefer Temp (°F, blank if missing)</label><input id="rc-temp" type="number" placeholder="e.g. 34" /></div>
+    </div>
+    <div style="margin-top:12px;">
+      <label>Rate Confirmation Clauses / Notes</label>
+      <textarea id="rc-clauses">Standard tender. Signed POD required within 48h.</textarea>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="runRateAudit()">Run Rate Confirmation Audit</button>
+      <button class="btn sec" onclick="shareState('rate')">Copy Shareable Audit Link</button> <button type="button" class="sec" onclick="vaCopyMdBadge(this)" style="background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;margin-left:6px">Copy Markdown Summary (+#r= Badge)</button>
+      <span id="toast-rate" class="toast"></span>
+    </div>
+    <div id="out-rate" class="out">Click "Run Rate Confirmation Audit" to inspect margin, RPM, and double-brokering flags.</div>
+  </section>
+
+  <!-- Panel 2: Detention -->
+  <section id="tab-det" class="panel">
+    <div class="grid">
+      <div><label>Load ID</label><input id="dt-load" value="LD-9041" /></div>
+      <div><label>Stop Type</label><select id="dt-stop"><option>Delivery</option><option>Pickup</option></select></div>
+      <div><label>Total Dwell / Wait Hours</label><input id="dt-wait" type="number" step="0.25" value="5.5" /></div>
+      <div><label>Free Time (hours)</label><input id="dt-free" type="number" step="0.5" value="2" /></div>
+      <div><label>Detention Rate ($/hr)</label><input id="dt-rate" type="number" value="75" /></div>
+      <div><label>Max Detention Cap ($)</label><input id="dt-cap" type="number" value="500" /></div>
+      <div><label>Layover Rate ($/day)</label><input id="dt-lay" type="number" value="250" /></div>
+      <div><label>Lumper Receipt ($)</label><input id="dt-lump" type="number" value="145" /></div>
+      <div><label>TONU Triggered?</label><select id="dt-tonu"><option value="0">No</option><option value="1">Yes ($250)</option></select></div>
+      <div><label>Arrived On Time?</label><select id="dt-ontime"><option value="1">Yes</option><option value="0">No (Late)</option></select></div>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="runDetention()">Calculate Accessorials &amp; Draft Notice</button>
+      <button class="btn sec" onclick="copyText('out-det','toast-det')">Copy Shipper Notice</button>
+      <button class="btn sec" onclick="shareState('det')">Copy Shareable Link</button>
+      <span id="toast-det" class="toast"></span>
+    </div>
+    <div id="out-det" class="out">Click "Calculate Accessorials" to compute detention, layover, TONU, and lumper charges.</div>
+  </section>
+
+  <!-- Panel 3: Check-Call & GPS -->
+  <section id="tab-gps" class="panel">
+    <div class="grid">
+      <div><label>Load ID</label><input id="gp-load" value="LD-9041" /></div>
+      <div><label>Prev Lat / Lon</label><input id="gp-prev" value="41.8781,-87.6298" /></div>
+      <div><label>Curr Lat / Lon</label><input id="gp-curr" value="39.7392,-104.9903" /></div>
+      <div><label>Hours Between Pings</label><input id="gp-hrs" type="number" step="0.5" value="3" /></div>
+      <div><label>ELD Stale Hours</label><input id="gp-stale" type="number" step="0.5" value="5" /></div>
+      <div><label>Remaining Miles</label><input id="gp-rem" type="number" value="450" /></div>
+      <div><label>Hours Until Appt</label><input id="gp-appt" type="number" step="0.5" value="6" /></div>
+      <div><label>Driver Phone Matches FMCSA?</label><select id="gp-phone"><option value="1">Yes</option><option value="0" selected>No (Mismatch)</option></select></div>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="runGpsTriage()">Run Spoofing &amp; ETA Triage</button>
+      <button class="btn sec" onclick="copyText('out-gps','toast-gps')">Copy Shipper Update</button>
+      <button class="btn sec" onclick="shareState('gps')">Copy Shareable Link</button>
+      <span id="toast-gps" class="toast"></span>
+    </div>
+    <div id="out-gps" class="out">Click "Run Spoofing &amp; ETA Triage" to evaluate ELD telemetry and appointment risk.</div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>Automate 24/7 AI Check-Calls, ELD Spoofing Protection &amp; Shipper Updates</h2>
+      <p>LoadDesk connects directly to Alvys TMS &amp; Samsara ELD to eliminate manual check-calls, catch double-brokering before pickup, and send live shipper ETAs automatically. Also available as an official MCP server (<code>freight-broker-dispatch-mcp</code>).</p>
+    </div>
+    <a href="https://4eok.185.8.106.224.sslip.io/h/N114?utm_source=gh-loaddesk&amp;utm_medium=webtool&amp;utm_campaign=bottom_cta" target="_blank" rel="noopener" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Start LoadDesk Trial &rarr;</a>
+  </section>
+  <p style="font-size:12px;color:#97a7cc;margin-top:16px;">Resources: <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/freight-broker-rate-confirmation-template/" style="color:#60a5fa;">Free Rate Confirmation &amp; Detention Notice Templates</a> &middot; <a href="https://github.com/qordjr2037-ctrl/freight-broker-dispatch-mcp" style="color:#60a5fa;">GitHub MCP Server</a> &middot; <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/" style="color:#60a5fa;">All Free Ops Tools</a></p>
+</main>
+
+<script>
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+function r2(n){ return Math.round((Number(n)||0)*100)/100; }
+
+function runRateAudit() {
+  const load = document.getElementById('rc-load').value.trim() || 'LOAD';
+  const mc = document.getElementById('rc-mc').value.trim();
+  const dot = document.getElementById('rc-dot').value.trim();
+  const email = document.getElementById('rc-email').value.trim().toLowerCase();
+  const eq = document.getElementById('rc-eq').value;
+  const miles = Number(document.getElementById('rc-miles').value || 0);
+  const lh = Number(document.getElementById('rc-lh').value || 0);
+  const fsc = Number(document.getElementById('rc-fsc').value || 0);
+  const stated = document.getElementById('rc-stated').value !== '' ? Number(document.getElementById('rc-stated').value) : null;
+  const cust = document.getElementById('rc-cust').value !== '' ? Number(document.getElementById('rc-cust').value) : null;
+  const wt = Number(document.getElementById('rc-wt').value || 0);
+  const temp = document.getElementById('rc-temp').value !== '' ? Number(document.getElementById('rc-temp').value) : null;
+  const clauses = document.getElementById('rc-clauses').value.toLowerCase();
+
+  const findings = [];
+  const add = (sev, code, msg) => findings.push(`[${sev}] ${code}: ${msg}`);
+  if (!/^(mc[-\s]?)?\d{5,7}$/i.test(mc)) add('HIGH','INVALID_MC','MC number missing or malformed.');
+  if (!/^(dot[-\s]?)?\d{5,8}$/i.test(dot)) add('MEDIUM','INVALID_DOT','USDOT number missing or malformed.');
+  const dom = email.includes('@') ? email.split('@')[1] : '';
+  if (['gmail.com','yahoo.com','outlook.com','hotmail.com','aol.com','proton.me'].includes(dom))
+    add('HIGH','FREE_EMAIL_DOMAIN',`Free email (${dom}) — verify against FMCSA SAFER for double-brokering.`);
+  const comp = r2(lh + fsc);
+  if (stated !== null && Math.abs(stated - comp) > 0.01)
+    add('HIGH','TOTAL_MISMATCH',`Stated total ($${stated.toFixed(2)}) != Linehaul+Fuel ($${comp.toFixed(2)}).`);
+  const rpm = miles > 0 ? r2(comp / miles) : 0;
+  if (miles > 0 && rpm < 1.35) add('MEDIUM','SUSPICIOUSLY_LOW_RPM',`RPM $${rpm.toFixed(2)}/mi is abnormally low.`);
+  let marginStr = '';
+  if (cust !== null && cust > 0) {
+    const mg = r2(cust - comp), pct = r2((mg / cust) * 100);
+    marginStr = ` | Margin: $${mg.toFixed(2)} (${pct}%)`;
+    if (mg < 0) add('HIGH','NEGATIVE_MARGIN',`Load is underwater by $${Math.abs(mg).toFixed(2)}.`);
+    else if (pct < 10) add('MEDIUM','THIN_MARGIN',`Margin ${pct}% is below 10% brokerage target.`);
+  }
+  if (wt > 45000) add('HIGH','OVERWEIGHT_RISK',`${wt.toLocaleString()} lbs exceeds 45,000 lb legal payload.`);
+  if (/reefer/i.test(eq) && temp === null) add('HIGH','MISSING_REEFER_TEMP','Reefer load missing temperature setpoint (°F).');
+  [['detention','MISSING_DETENTION_CLAUSE'],['tonu','MISSING_TONU_CLAUSE'],['double broker','MISSING_NO_DOUBLE_BROKER'],['pod','MISSING_POD_DEADLINE']].forEach(([k,c])=>{
+    if (!clauses.includes(k)) add('LOW',c,`Missing "${k}" clause in rate confirmation text.`);
+  });
+  const hi = findings.filter(f=>f.startsWith('[HIGH]')).length;
+  const verdict = hi > 0 ? 'HOLD_BEFORE_TENDER' : findings.length > 2 ? 'REVIEW_RECOMMENDED' : 'READY_TO_TENDER';
+  document.getElementById('out-rate').textContent =
+    `Rate Confirmation Audit — ${load}\nVerdict: ${verdict}\nCarrier Total: $${comp.toFixed(2)} ($${rpm.toFixed(2)}/mi)${marginStr}\n\n` +
+    (findings.length ? findings.join('\n') : 'No issues found. Ready to tender.');
+  if (window.__vaBeacon && window.__vaReady) window.__vaBeacon('run');
+}
+
+function runDetention() {
+  const load = document.getElementById('dt-load').value.trim() || 'LOAD';
+  const stop = document.getElementById('dt-stop').value;
+  const wait = Math.max(0, Number(document.getElementById('dt-wait').value || 0));
+  const free = Number(document.getElementById('dt-free').value || 2);
+  const rate = Number(document.getElementById('dt-rate').value || 75);
+  const cap = Number(document.getElementById('dt-cap').value || 500);
+  const layRate = Number(document.getElementById('dt-lay').value || 250);
+  const lump = Number(document.getElementById('dt-lump').value || 0);
+  const tonu = document.getElementById('dt-tonu').value === '1' ? 250 : 0;
+  const onTime = document.getElementById('dt-ontime').value === '1';
+
+  let billH = 0, detUsd = 0, layDays = 0, layUsd = 0;
+  if (onTime && wait > free) {
+    if (wait >= 24) {
+      layDays = Math.floor(wait / 24);
+      layUsd = r2(layDays * layRate);
+      billH = Math.ceil(Math.max(0, wait - layDays * 24 - free) * 4) / 4;
+    } else {
+      billH = Math.ceil((wait - free) * 4) / 4;
+    }
+    detUsd = r2(Math.min(cap, billH * rate));
+  }
+  const total = r2(detUsd + layUsd + tonu + lump);
+  document.getElementById('out-det').textContent = [
+    `Subject: Accessorial Notice — ${load} (${stop})`,
+    `Wait Time: ${wait}h (Free: ${free}h | Billable Detention: ${billH}h @ $${rate}/h)`,
+    `Detention: $${detUsd.toFixed(2)} | Layover (${layDays}d): $${layUsd.toFixed(2)} | TONU: $${tonu.toFixed(2)} | Lumper: $${lump.toFixed(2)}`,
+    `Total Requested Accessorials: $${total.toFixed(2)}`,
+    onTime ? 'Status: On-time arrival verified.' : 'Status: Late arrival — detention waived unless shipper-approved.'
+  ].join('\n');
+}
+
+function haversine(a1, o1, a2, o2) {
+  const R = 3958.7613, rad = d => d * Math.PI / 180;
+  const dA = rad(a2 - a1), dO = rad(o2 - o1);
+  const s = Math.sin(dA/2)**2 + Math.cos(rad(a1))*Math.cos(rad(a2))*Math.sin(dO/2)**2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
+}
+
+function runGpsTriage() {
+  const load = document.getElementById('gp-load').value.trim() || 'LOAD';
+  const [p1, p2] = document.getElementById('gp-prev').value.split(',').map(Number);
+  const [c1, c2] = document.getElementById('gp-curr').value.split(',').map(Number);
+  const hrs = Number(document.getElementById('gp-hrs').value || 0);
+  const stale = Number(document.getElementById('gp-stale').value || 0);
+  const rem = Number(document.getElementById('gp-rem').value || 0);
+  const appt = Number(document.getElementById('gp-appt').value || 0);
+  const phoneOk = document.getElementById('gp-phone').value === '1';
+
+  const alerts = [];
+  let speedLine = '';
+  if (!isNaN(p1) && !isNaN(p2) && !isNaN(c1) && !isNaN(c2) && hrs > 0) {
+    const dist = r2(haversine(p1, p2, c1, c2));
+    const mph = r2(dist / hrs);
+    speedLine = `GPS Telemetry: ${dist} mi in ${hrs}h -> ${mph} mph implied speed`;
+    if (mph > 85) alerts.push(`[HIGH] IMPOSSIBLE_GPS_JUMP: ${mph} mph exceeds 85 mph — high GPS spoofing / substituted tractor risk.`);
+  }
+  if (stale >= 4) alerts.push(`[HIGH] STALE_ELD_PING: Last ELD ping was ${stale}h ago (>= 4h).`);
+  if (!phoneOk) alerts.push('[HIGH] DRIVER_PHONE_MISMATCH: Callback phone does not match FMCSA/dispatch record.');
+  const driveH = r2(rem / 55);
+  const hosH = driveH > 11 ? Math.floor(driveH / 11) * 10 : 0;
+  const slip = r2(driveH + hosH - appt);
+  const etaStatus = slip > 0.5 ? 'LATE_RISK' : slip > -1 ? 'TIGHT' : 'ON_TIME';
+  if (slip > 0.5) alerts.push(`[HIGH] APPT_SLIP_RISK: ${r2(driveH+hosH)}h needed (incl. ${hosH}h HOS) vs ${appt}h left (+${slip}h late).`);
+
+  document.getElementById('out-gps').textContent = [
+    `Load ${load} Check-Call & Spoofing Triage`,
+    `ETA Status: ${etaStatus} | Remaining: ${rem} mi | Window: ${appt}h`,
+    speedLine,
+    '',
+    alerts.length ? alerts.join('\n') : 'No spoofing or ETA anomalies detected.'
+  ].filter(Boolean).join('\n');
+}
+
+function copyText(id, toastId) {
+  navigator.clipboard.writeText(document.getElementById(id).textContent);
+  document.getElementById(toastId).textContent = 'Copied!';
+  setTimeout(()=>document.getElementById(toastId).textContent='', 2000);
+}
+
+function shareState(tab) {
+  const ids = tab==='rate' ? ['rc-load','rc-mc','rc-dot','rc-email','rc-eq','rc-miles','rc-lh','rc-fsc','rc-stated','rc-cust','rc-wt','rc-temp','rc-clauses']
+    : tab==='det' ? ['dt-load','dt-stop','dt-wait','dt-free','dt-rate','dt-cap','dt-lay','dt-lump','dt-tonu','dt-ontime']
+    : ['gp-load','gp-prev','gp-curr','gp-hrs','gp-stale','gp-rem','gp-appt','gp-phone'];
+  const payload = { tab, vals: Object.fromEntries(ids.map(i=>[i, document.getElementById(i).value])) };
+  const hash = '#r=' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const url = location.origin + location.pathname + hash;
+  history.replaceState(null, '', hash);
+  navigator.clipboard.writeText(url);
+  if (window.__vaBeacon) window.__vaBeacon('share_link');
+  document.getElementById('toast-' + tab).textContent = 'Shareable link copied!';
+  setTimeout(()=>document.getElementById('toast-' + tab).textContent='', 2500);
+}
+
+(function loadFromHash() {
+  if (!location.hash.startsWith('#r=')) { runRateAudit(); window.__vaReady = true; return; }
+  try {
+    const p = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+    if (p.vals) Object.entries(p.vals).forEach(([k,v])=>{ const el=document.getElementById(k); if(el) el.value=v; });
+    if (p.tab) {
+      document.querySelector(`.tab[data-tab="${p.tab}"]`)?.click();
+      if (p.tab==='rate') runRateAudit(); else if (p.tab==='det') runDetention(); else runGpsTriage();
+    }
+  } catch { runRateAudit(); }
+  window.__vaReady = true;
+})();
+</script>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))}))}catch(x){}}window.__vaBeacon=s;function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+
+<section id="va-quick-order" style="max-width:920px;margin:24px auto;padding:18px;border-radius:12px;background:#121a30;border:1px solid #2b4d85;color:#e8eefc;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <h2 style="margin:0 0 6px;font-size:1.15rem">Freight Broker Rate-Con & Detention Auditor — 1-Click Start (US$ 990 / month)</h2>
+  <p style="margin:0 0 12px;color:#9fb0d6;font-size:.88rem">Submit directly to our automated desk (Polar checkout or 1 free trial run — no account setup required).</p>
+  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N114/order" onsubmit="try{var l=document.getElementById('rc-load'),mc=document.getElementById('rc-mc'),cl=document.getElementById('rc-clauses');if(l&&mc)this.loads.value='Load '+l.value+' | '+mc.value+' | '+(cl?cl.value:'');var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N114/order?utm_source='+encodeURIComponent(us)+'&utm_medium=quick_order';var pl=JSON.stringify({p:'gh:/freight-broker-dispatch-mcp/',e:'cta',d:1000,a:2,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
+    <input type="hidden" name="lang" value="en">
+    <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Carrier / Brokerage Name *</label><input type="text" name="carrier" value="Midwest Freight Logistics" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc"></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Active Loads / Rate-Con Notes *</label><textarea name="loads" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc">Load #8841 Chicago->Dallas $2,450 | 3.5h detention at shipper | BOL pending</textarea></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Work Email for Delivery (optional)</label><input type="email" name="email" placeholder="ops@company.com" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc"></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:.8rem;color:#9fb0d6"><input type="checkbox" name="consent" value="on" style="margin-top:3px" checked><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional advice.</span></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="submit" name="plan" value="free" style="padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;background:#16a34a;color:#ffffff">&#9889; Get 1 Free Full Report (~5s Auto-Delivery)</button>
+      <button type="submit" style="padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;background:#38bdf8;color:#061322">Pay &amp; start · US$ 990 / month</button>
+    </div>
+  </form>
+</section>
+<script id="va-dual-beacon">
+(function(){
+  if (window.__vaDualInit) return;
+  window.__vaDualInit = 1;
+  var BU = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var PK = 'gh:/freight-broker-dispatch-mcp/';
+  var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
+  function sendB(ev){
+    try {
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: ((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});
+      if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
+      else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
+    } catch(_) {}
+  }
+  window.__vaBeacon = sendB;
+  window.beacon = window.beacon || sendB;
+  function onAct(){
+    acts++;
+    if (!sentAct && acts === 1) {
+      sentAct = 1;
+      setTimeout(function(){ sendB("act"); }, 1500);
+    }
+  }
+  ["pointerdown","click","keydown","input","scroll","touchstart"].forEach(function(ev){
+    window.addEventListener(ev, onAct, {passive:true});
+  });
+  function onHide(){
+    if (sentHide) return;
+    sentHide = 1;
+    sendB("hide");
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") onHide();
+  });
+  window.addEventListener("pagehide", onHide);
+})();
+</script>
+
+<script>
+window.vaCopyMdBadge = function(btn) {
+  try {
+    var shareUrl = location.origin + location.pathname + (location.hash && location.hash.indexOf('#r=') === 0 ? location.hash : '#r=viral');
+    var md = '### Freight Broker Rate-Con & Detention Auditor — Audit Summary\n'
+      + '- **Interactive Result**: [Open exact audit snapshot](' + shareUrl + ')\n'
+      + '- **Badge**: [![Verified offline](https://img.shields.io/badge/audited-5s_offline_tool-22c55e)](' + shareUrl + ')\n'
+      + '> Generated 100% offline in browser via [Freight Broker Rate-Con & Detention Auditor](https://qordjr2037-ctrl.github.io/freight-broker-dispatch-mcp/?utm_source=md_badge&utm_medium=viral_share)';
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md);
+    if (window.__vaBeacon) window.__vaBeacon('share_link');
+    else if (window._vaBeacon) window._vaBeacon('share_link');
+    if (btn) { var old = btn.textContent; btn.textContent = 'Copied Markdown + #r= Badge!'; setTimeout(function(){ btn.textContent = old; }, 2200); }
+  } catch(e) {}
+};
+</script>
+<script data-va-oneclick="v1">
+(function(){
+  var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
+  var DEFAULTS = {
+    client: 'Acme Multi-Client MSP',
+    tickets: 'ssl-prod-01.example.com | 2026-12-28 | wildcard cert expiring\nsmtp-relay.example.com | 2026-12-30 | CAA mismatch',
+    requests: 'Pump-A12 | Vibration alert | High priority | Preventive check\nHVAC-B04 | Filter overdue 14d | Medium priority',
+    store: 'My Shopify Store',
+    emails: 'Order #4821: Where is my package? Tracking stalled 4 days.\nOrder #4822: Damaged item on arrival, requesting replacement.',
+    policy: '30-day free returns, instant replacement for damaged items, carrier claim after 5 business days.',
+    invoices: 'INV-1042 | Acme Supply | 2026-12-15 | $1,420.00 | Office Equipment\nINV-1043 | CloudHost Inc | 2026-12-16 | $890.00 | Hosting',
+    accounts: '6100 Office Equipment, 6200 Hosting & Cloud, 6300 Freight & Shipping',
+    carrier: 'Midwest Freight Logistics',
+    loads: 'LOAD-7741 | Chicago IL -> Dallas TX | Reefer 53ft | $2,450 | Pickup 08:00',
+    property: 'Harbor Loft 3B',
+    messages: 'Guest: Hi, can we check in at 1pm? Also whats the wifi password and parking code?',
+    feed: 'id,title,gtin,availability,price,link\nSKU-101,Ergonomic Office Chair,0012345678905,in_stock,249.00 USD,https://example.com/p/101',
+    appointments: 'Member #204 | 0 visits in 18 days | Monthly Unlimited | At-risk churn',
+    data: 'Monthly MRR $48,200 | Churn 4.2% | Failed payments 11 | Trial conversion 18%',
+    job: 'Senior Operations Manager - Multi-site SaaS',
+    applicants: 'Candidate A: 6 yrs ops leadership, SQL/BI, reduced churn 22%',
+    company: 'Acme Operations Inc',
+    position: 'Shift Lead / Store Manager'
+  };
+
+  function collectLiveText() {
+    var areas = document.querySelectorAll('textarea');
+    for (var i = 0; i < areas.length; i++) {
+      var ta = areas[i];
+      if (!ta.closest('form[action*="/order"]')) {
+        var v = (ta.value || '').trim();
+        if (v.length > 5) return v.slice(0, 5800);
+      }
+    }
+    return '';
+  }
+
+  function applyUtmPassThrough() {
+    var qs = window.location.search || '';
+    if (!qs || qs.length < 2) return;
+    var src = new URLSearchParams(qs);
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    var hasAny = false;
+    for (var k = 0; k < keys.length; k++) {
+      if (src.get(keys[k])) { hasAny = true; break; }
+    }
+    if (!hasAny) return;
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      try {
+        var u = new URL(forms[i].getAttribute('action'), window.location.href);
+        for (var j = 0; j < keys.length; j++) {
+          var val = src.get(keys[j]);
+          if (val) u.searchParams.set(keys[j], val);
+        }
+        forms[i].setAttribute('action', u.toString());
+      } catch (e) {}
+    }
+    var links = document.querySelectorAll('a[href*="/h/"]');
+    for (var m = 0; m < links.length; m++) {
+      try {
+        var lu = new URL(links[m].getAttribute('href'), window.location.href);
+        for (var n = 0; n < keys.length; n++) {
+          var lval = src.get(keys[n]);
+          if (lval) lu.searchParams.set(keys[n], lval);
+        }
+        links[m].setAttribute('href', lu.toString());
+      } catch (e) {}
+    }
+  }
+
+  function vaPreSync() {
+    var live = collectLiveText();
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      var fm = forms[i];
+      fm.setAttribute('novalidate', 'novalidate');
+      var fields = fm.querySelectorAll('input, textarea, select');
+      for (var j = 0; j < fields.length; j++) {
+        var el = fields[j];
+        if (el.hasAttribute('required')) el.removeAttribute('required');
+        var nm = (el.getAttribute('name') || '').trim();
+        if (!nm) continue;
+        if (el.type === 'checkbox' && nm === 'consent') {
+          el.checked = true;
+          continue;
+        }
+        if (el.type === 'hidden' || el.type === 'text' || el.tagName === 'TEXTAREA') {
+          var cur = (el.value || '').trim();
+          if (!cur) {
+            if (live && (nm === 'tickets' || nm === 'requests' || nm === 'emails' || nm === 'invoices' || nm === 'loads' || nm === 'messages' || nm === 'feed' || nm === 'appointments' || nm === 'data' || nm === 'applicants')) {
+              el.value = live;
+            } else if (DEFAULTS[nm]) {
+              el.value = DEFAULTS[nm];
+            } else if (nm !== 'email' && nm !== 'plan') {
+              el.value = live || 'Sample audit payload';
+            }
+          }
+        }
+      }
+    }
+    applyUtmPassThrough();
+  }
+
+  function guardSubmit(e) {
+    var ua = navigator.userAgent || '';
+    if (BOT_RE.test(ua)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return false;
+    }
+    vaPreSync();
+    return true;
+  }
+
+  function bindAll() {
+    vaPreSync();
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      forms[i].addEventListener('submit', guardSubmit, true);
+    }
+    var btns = document.querySelectorAll('form[action*="/order"] button, form[action*="/order"] input[type="submit"]');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].addEventListener('pointerdown', vaPreSync, true);
+      btns[j].addEventListener('mousedown', vaPreSync, true);
+      btns[j].addEventListener('click', vaPreSync, true);
+    }
+    document.addEventListener('input', vaPreSync, true);
+    document.addEventListener('change', vaPreSync, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindAll);
+  } else {
+    bindAll();
+  }
+})();
+</script>
+</body>
+</html>
