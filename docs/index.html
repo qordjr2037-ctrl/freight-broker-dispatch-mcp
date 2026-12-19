@@ -59,7 +59,7 @@
       <span style="display:inline-block;background:#14532d;color:#86efac;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-bottom:4px">5-SECOND AUTO-DELIVERY · NO CARD REQUIRED</span><br>
       <strong>LoadDesk 24/7 AI Dispatch</strong> &mdash; Get 1 free automated rate-con, detention &amp; ELD spoofing audit report in 5s, or automate full brokerage dispatch ($990/mo).
     </div>
-    <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N114/order?utm_source=gh-loaddesk&amp;utm_medium=top_express" onsubmit="var l=document.getElementById('rc-load'),mc=document.getElementById('rc-mc'),cl=document.getElementById('rc-clauses');if(l&&mc)this.loads.value='Load '+l.value+' | '+mc.value+' | '+(cl?cl.value:'');try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N114/order?utm_source='+encodeURIComponent(us)+'&utm_medium=top_express';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta_click');" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N114/order?utm_source=gh-loaddesk&amp;utm_medium=top_express" onsubmit="if(window.buildN114Payload)this.loads.value=window.buildN114Payload();try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N114/order?utm_source='+encodeURIComponent(us)+'&utm_medium=top_express';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta_click');" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <input type="hidden" name="lang" value="en">
       <input type="hidden" name="consent" value="on">
       <div style="position:absolute;left:-9999px;opacity:0"><input type="hidden" name="website" value=""></div>
@@ -103,17 +103,6 @@
       <button class="btn" onclick="runRateAudit()">Run Rate Confirmation Audit</button>
       <button class="btn sec" onclick="shareState('rate')">Copy Shareable Audit Link</button> <button type="button" class="sec" onclick="vaCopyMdBadge(this)" style="background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;margin-left:6px">Copy Markdown Summary (+#r= Badge)</button>
       <span id="toast-rate" class="toast"></span>
-    </div>
-    <div class="va-res-top-cta" style="margin:14px 0 8px;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,#064e3b,#0f2922);border:1px solid #16a34a;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
-      <div style="flex:1;min-width:220px"><strong style="color:#ecfdf5;font-size:.96rem">Instant Full Freight Rate-Con &amp; Detention HTML Report — No Email Required</strong><div style="color:#a7f3d0;font-size:.82rem">1-Tap free delivery in &lt;60s using your audited load below.</div></div>
-      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N114/order?utm_source=gh-loaddesk&amp;utm_medium=result_top_1tap" onsubmit="var l=document.getElementById('rc-load'),mc=document.getElementById('rc-mc'),cl=document.getElementById('rc-clauses');if(l&&mc)this.loads.value='Load '+l.value+' | '+mc.value+' | '+(cl?cl.value:'');try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N114/order?utm_source='+encodeURIComponent(us)+'&utm_medium=result_top_1tap';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta_click');" style="margin:0">
-        <input type="hidden" name="lang" value="en">
-        <input type="hidden" name="consent" value="on">
-        <div style="position:absolute;left:-9999px;opacity:0"><input type="hidden" name="website" value=""></div>
-        <input type="hidden" name="carrier" value="Midwest Freight Logistics">
-        <input type="hidden" name="loads" value="">
-        <button type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;font-weight:800;min-height:44px;padding:10px 16px;border-radius:8px;border:0;cursor:pointer">&#9889; 1-Tap Free 60s Report (No Email) &rarr;</button>
-      </form>
     </div>
     <div id="out-rate" class="out">Click "Run Rate Confirmation Audit" to inspect margin, RPM, and double-brokering flags.</div>
   </section>
@@ -162,13 +151,19 @@
     <div id="out-gps" class="out">Click "Run Spoofing &amp; ETA Triage" to evaluate ELD telemetry and appointment risk.</div>
   </section>
 
-  <section class="cta">
-    <div>
-      <h2>Automate 24/7 AI Check-Calls, ELD Spoofing Protection &amp; Shipper Updates</h2>
-      <p>LoadDesk connects directly to Alvys TMS &amp; Samsara ELD to eliminate manual check-calls, catch double-brokering before pickup, and send live shipper ETAs automatically. Also available as an official MCP server (<code>freight-broker-dispatch-mcp</code>).</p>
-    </div>
-    <a href="https://4eok.185.8.106.224.sslip.io/h/N114?utm_source=gh-loaddesk&amp;utm_medium=webtool&amp;utm_campaign=bottom_cta" target="_blank" rel="noopener" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Start LoadDesk Trial &rarr;</a>
-  </section>
+  <div class="va-res-top-cta" id="res-top-cta-n114" style="margin:16px 0 8px;padding:14px 16px;border-radius:10px;background:linear-gradient(135deg,#064e3b,#0f2922);border:1px solid #16a34a;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+    <div style="flex:1;min-width:220px"><strong style="color:#ecfdf5;font-size:.96rem">Instant Full Freight Rate-Con, Detention &amp; ELD Audit Report — No Email Required</strong><div style="color:#a7f3d0;font-size:.82rem">1-Tap free delivery in &lt;60s using your active tab audit above, or unlock Pro ($990/mo · Polar checkout · 14-day refund · cancel anytime).</div></div>
+    <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N114/order?utm_source=gh-loaddesk&amp;utm_medium=result_top_1tap" onsubmit="if(window.buildN114Payload)this.loads.value=window.buildN114Payload();try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N114/order?utm_source='+encodeURIComponent(us)+'&utm_medium=result_top_1tap';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta_click');" style="margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <input type="hidden" name="lang" value="en">
+      <input type="hidden" name="consent" value="on">
+      <div style="position:absolute;left:-9999px;opacity:0"><input type="hidden" name="website" value=""></div>
+      <input type="hidden" name="carrier" value="Midwest Freight Logistics">
+      <input type="hidden" name="loads" value="">
+      <button type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;font-weight:800;min-height:44px;padding:10px 16px;border-radius:8px;border:0;cursor:pointer">&#9889; 1-Tap Free 60s Report &rarr;</button>
+      <button type="submit" style="background:#38bdf8;color:#061322;font-weight:800;min-height:44px;padding:10px 16px;border-radius:8px;border:0;cursor:pointer">Pay &amp; Start Pro &middot; $990/mo</button>
+    </form>
+    <button type="button" onclick="vaCopyResQuick(this)" style="background:#1e293b;color:#e2e8f0;border:1px solid #475569;font-weight:700;min-height:44px;padding:10px 14px;border-radius:8px;cursor:pointer">&#128203; Copy Result</button>
+  </div>
   <p style="font-size:12px;color:#97a7cc;margin-top:16px;">Resources: <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/freight-broker-rate-confirmation-template/" style="color:#60a5fa;">Free Rate Confirmation &amp; Detention Notice Templates</a> &middot; <a href="https://github.com/qordjr2037-ctrl/freight-broker-dispatch-mcp" style="color:#60a5fa;">GitHub MCP Server</a> &middot; <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/" style="color:#60a5fa;">All Free Ops Tools</a></p>
 </main>
 
@@ -344,7 +339,7 @@ function shareState(tab) {
 <section id="va-quick-order" style="max-width:920px;margin:24px auto;padding:18px;border-radius:12px;background:#121a30;border:1px solid #2b4d85;color:#e8eefc;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
   <h2 style="margin:0 0 6px;font-size:1.15rem">Freight Broker Rate-Con & Detention Auditor — 1-Click Start (US$ 990 / month)</h2>
   <p style="margin:0 0 12px;color:#9fb0d6;font-size:.88rem">Submit directly to our automated desk (Polar checkout or 1 free trial run — no account setup required).</p>
-  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N114/order" onsubmit="try{var l=document.getElementById('rc-load'),mc=document.getElementById('rc-mc'),cl=document.getElementById('rc-clauses');if(l&&mc)this.loads.value='Load '+l.value+' | '+mc.value+' | '+(cl?cl.value:'');var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N114/order?utm_source='+encodeURIComponent(us)+'&utm_medium=quick_order';var pl=JSON.stringify({p:'gh:/freight-broker-dispatch-mcp/',e:'cta',d:1000,a:2,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
+  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N114/order" onsubmit="try{if(window.buildN114Payload)this.loads.value=window.buildN114Payload();var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N114/order?utm_source='+encodeURIComponent(us)+'&utm_medium=quick_order';var pl=JSON.stringify({p:'gh:/freight-broker-dispatch-mcp/',e:'cta',d:1000,a:2,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
     <input type="hidden" name="lang" value="en">
     <div style="position:absolute;left:-9999px;opacity:0"><input type="hidden" name="website" value=""></div>
     <details style="margin:8px 0">
@@ -567,8 +562,32 @@ window.vaCopyMdBadge = function(btn) {
 </style>
 <div class="va-mbar" role="region" aria-label="1-Tap Mobile Actions">
   <button type="button" class="va-m-run" onclick="try{if(typeof runRateAudit==='function')runRateAudit();else if(typeof runAudit==='function')runAudit(true);}catch(_){}window.__vaBeacon&&window.__vaBeacon('act');var el=document.querySelector('#out-rate,#out,#results,.results,table,pre');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});">&#9889; 1-Tap Audit</button>
-  <button type="button" class="va-m-free" onclick="var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
+  <button type="button" class="va-m-free" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
   <button type="button" class="va-m-shr" onclick="try{if(typeof shareLink==='function')shareLink();else if(typeof vaCopyMdBadge==='function')vaCopyMdBadge(this);}catch(_){}window.__vaBeacon&&window.__vaBeacon('share_link');">&#128279; #r=</button>
 </div>
+<script>
+window.buildN114Payload = function() {
+  try {
+    var active = document.querySelector('.panel.active');
+    var outEl = active ? active.querySelector('.out') : document.getElementById('out-rate');
+    var outTxt = outEl ? (outEl.innerText || outEl.textContent || '').trim() : '';
+    if (outTxt && outTxt.indexOf('Click "') !== 0) return outTxt.slice(0, 5600);
+    var l = document.getElementById('rc-load'), mc = document.getElementById('rc-mc'), cl = document.getElementById('rc-clauses');
+    return ('Load ' + (l ? l.value : 'LD-9041') + ' | ' + (mc ? mc.value : 'MC-849201') + ' | ' + (cl ? cl.value : '')).slice(0, 5600);
+  } catch (e) { return 'Load LD-9041 | MC-849201'; }
+};
+window.vaCopyResQuick = function(btn) {
+  try {
+    var active = document.querySelector('.panel.active');
+    var box = active ? active.querySelector('.out') : document.querySelector('#out-rate,.out');
+    var body = box ? (box.innerText || '').trim().slice(0, 4000) : document.title;
+    var share = location.origin + location.pathname + (location.hash && location.hash.indexOf('#r=') === 0 ? location.hash : '#r=viral');
+    var out = body + '\n\nVerified offline: ' + share;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out);
+    if (window.__vaBeacon) window.__vaBeacon('copy_result');
+    if (btn) { var old = btn.textContent; btn.textContent = 'Copied!'; setTimeout(function(){ btn.textContent = old; }, 2000); }
+  } catch (e) {}
+};
+</script>
 </body>
 </html>

@@ -2,6 +2,8 @@
 
 > **Free 5-Second Online Freight Broker Rate Con, Detention/TONU & ELD Auditor (No Signup):** [Try Free in Browser ->](https://qordjr2037-ctrl.github.io/freight-broker-dispatch-mcp/?utm_source=gh-readme) | Automated 24/7 dispatch check-calls & ELD spoofing protection: [Start Free Trial ->](https://4eok.185.8.106.224.sslip.io/h/N114?utm_source=gh-readme)
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/@qordjr2037-ctrl/freight-broker-dispatch-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@qordjr2037-ctrl/freight-broker-dispatch-mcp)
+
 
 Zero-dependency **Model Context Protocol (MCP)** server and free browser toolkit for **freight brokers, 3PL dispatchers, and carrier operations teams**.
 
