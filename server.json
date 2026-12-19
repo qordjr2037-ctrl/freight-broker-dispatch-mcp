@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qordjr2037-ctrl/freight-broker-dispatch-mcp",
   "title": "Freight Broker & Dispatch Operations (LoadDesk)",
-  "description": "Audit freight rate confirmations, calculate detention/layover/TONU fees, and triage ELD GPS spoofing & double-brokering risk.",
+  "description": "Audit freight rate confirmations, calculate detention/layover fees, and triage GPS spoofing.",
   "repository": {
     "url": "https://github.com/qordjr2037-ctrl/freight-broker-dispatch-mcp",
     "source": "github"
